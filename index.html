@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta - Untuk Sayangku</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        
+        /* Welcome Overlay - WAJIB KLIK UNTUK MASUK */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f0f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        .welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .welcome-heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(110, 36, 97, 0.5);
+        }
+        
+        .welcome-text {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 0.2em;
+        }
+        
+        .welcome-subtext {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #6e2461;
+            margin-bottom: 40px;
+        }
+        
+        .enter-btn {
+            padding: 15px 50px;
+            background: transparent;
+            border: 2px solid #6e2461;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .enter-btn:hover {
+            background: #6e2461;
+            box-shadow: 0 0 30px rgba(110, 36, 97, 0.5);
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+        
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .music-control.playing {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(110, 36, 97, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(110, 36, 97, 0); }
+        }
+        
+        /* Hero Section - Full Screen */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 100%),
+                        url('img/Beige & Grey Aesthetic Moodboard Photo Collage.png') center/cover no-repeat;
+            z-index: 1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10,10,10,0.9) 70%);
+            z-index: 2;
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards 0.5s;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3);
+        }
+        
+        .hero-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #6e2461;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards 1s;
+            margin-bottom: 40px;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 2s;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .scroll-text {
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        /* Letter Section */
+        .letter-section {
+            position: relative;
+            min-height: 100vh;
+            padding: 100px 20px;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .letter-container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* Photo Frame */
+        .photo-frame {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 60px;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+        
+        .photo-frame:hover img {
+            filter: grayscale(0%) contrast(1);
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: -30px;
+            right: 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #6c2b4d;
+            transform: rotate(3deg);
+        }
+        
+        /* Letter Content */
+        .letter-paper {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 60px 50px;
+            position: relative;
+            box-shadow: 
+                0 50px 100px -20px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123, 49, 99, 0.5), transparent);
+        }
+        
+        .wax-seal {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #5b1445 0%, #691851 50%, #571a4f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 15px 40px rgba(220, 20, 60, 0.4),
+                inset 0 2px 5px rgba(255,255,255,0.3),
+                inset 0 -2px 5px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.1);
+            z-index: 10;
+        }
+        
+        .wax-seal::after {
+            content: '❤';
+            font-size: 35px;
+            color: rgba(255,255,255,0.9);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+        
+        .salutation {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #520d4b;
+            margin-bottom: 40px;
+            margin-top: 20px;
+            text-align: center;
+            text-shadow: 0 0 30px rgba(100, 43, 24, 0.623);
+        }
+        
+        .letter-text {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: #d0d0d0;
+            text-align: justify;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .letter-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .highlight {
+            color: #96521b;
+            font-style: italic;
+            font-weight: 600;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 40px 0;
+            color: rgba(167, 99, 27, 0.5);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .divider.visible {
+            opacity: 1;
+        }
+        
+        .closing {
+            margin-top: 60px;
+            text-align: right;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .closing.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .closing-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #844a17;
+            margin-bottom: 10px;
+        }
+        
+        .closing-name {
+            font-size: 1.1rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        /* Side Text Decoration */
+        .side-text {
+            position: absolute;
+            left: -100px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .side-text {
+                display: none;
+            }
+            
+            .letter-paper {
+                padding: 40px 25px;
+            }
+            
+            .photo-frame {
+                width: 250px;
+                height: 330px;
+            }
+            
+            .welcome-text {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Final Section */
+        .final-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(to top, #0a0a0a 0%, transparent 100%),
+                        url('img/Black and White Trendy Modern Feminine Photo Collage Desktop Wallpaper.png') center/cover no-repeat;
+        }
+        
+        .final-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 50px rgba(0,0,0,0.8);
+            padding: 20px;
+        }
+        
+        .final-text span {
+            display: block;
+            font-family: 'Dancing Script', cursive;
+            font-size: 0.6em;
+            color: #e8e8e7;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WELCOME OVERLAY - WAJIB KLIK -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-heart">❤</div>
+        <div class="welcome-text">SURAT CINTA</div>
+        <div class="welcome-subtext">Untuk Azniwww</div>
+        <button class="enter-btn" onclick="enterSite()">Buka Surat</button>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop>
+        <source src="song/New West - Those Eyes (Lyrics) (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <span id="musicIcon">🔇</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="particles" id="particles"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">SURAT CINTA</h1>
+            <p class="hero-subtitle">Empat Tahun Bersamamu</p>
+        </div>
+        
+        <div class="scroll-indicator" onclick="document.getElementById('letter').scrollIntoView({behavior: 'smooth'})">
+            <span class="scroll-text">Buka Surat</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section" id="letter">
+        <div class="letter-container">
+            <div class="side-text">Where Light Meets Soul</div>
+            
+            <!-- Photo Frame -->
+            <div class="photo-frame">
+                <img src="img/3.jpg" alt="Our Memory">
+                <span class="photo-caption">~ Kita ~</span>
+            </div>
+            
+            <div class="letter-paper">
+                <div class="wax-seal"></div>
+                
+                <h2 class="salutation">Sayangku, azniwww</h2>
+                
+                <p class="letter-text">
+                    Empat tahun kita bersama bukan waktu yang sebentar. Banyak cerita yang sudah kita lewati, dari yang paling indah sampai yang paling menyakitkan. Kita pernah tertawa sampai lupa waktu, tapi juga pernah saling diam karena ego yang sama-sama keras. Hubungan kita memang tidak selalu berjalan lurus, lebih seperti <span class="highlight">perjalanan panjang yang kadang berhenti, kadang berputar, tapi entah kenapa selalu menemukan jalan untuk kembali.</span>
+                </p>
+                
+                <p class="letter-text">
+                    Kalau diibaratkan, hubungan kita seperti kisah yang penuh proses, seperti perjalanan hidup yang terus dibentuk dari waktu ke waktu. Tidak selalu sempurna, tidak selalu mudah dimengerti, tapi selalu punya makna di setiap bagiannya. <span class="highlight">Kita tumbuh, belajar, jatuh, lalu bangkit lagi—bersama.</span>
+                </p>
+                
+                <p class="letter-text">
+                    Aku sadar, kita bukan pasangan yang tanpa masalah. Kita sudah sering putus nyambung, sering mencoba menjauh, tapi pada akhirnya tetap kembali. Mungkin ini bukan kebetulan. Mungkin memang ada sesuatu yang membuat kita terus saling terikat, sesuatu yang lebih kuat dari sekadar emosi sesaat.
+                </p>
+                
+                <p class="letter-text">
+                    Aku tidak bisa menjanjikan hubungan yang selalu mulus ke depan. Tapi aku bisa berjanji untuk terus belajar jadi lebih baik, untuk lebih mengerti kamu, lebih sabar menghadapi keadaan, dan tidak mudah menyerah seperti dulu. Karena setelah semua yang kita lewati, aku tahu satu hal—<span class="highlight">aku masih ingin kamu ada di sampingku.</span>
+                </p>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <p class="letter-text">
+                    Terima kasih sudah bertahan sejauh ini. Terima kasih sudah tetap memilih untuk kembali, meskipun tidak mudah. Dan kalau nanti kita masih harus menghadapi badai lagi, aku harap kita tidak lagi memilih untuk pergi, tapi memilih untuk tetap tinggal dan memperbaiki.
+                </p>
+                
+                <p class="letter-text" style="font-size: 1.3rem; text-align: center; color: #e74c3c; font-weight: 600; margin-top: 40px;">
+                    Aku sayang kamu, lebih dari yang bisa aku jelaskan dengan kata-kata.
+                </p>
+                
+                <div class="closing">
+                    <div class="closing-signature">— Dari rizki febrianto,</div>
+                    <div class="closing-name">yang masih dan akan selalu memilih kamu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final-section">
+        <div class="final-text">
+            SELALU UNTUKMU
+            <span>~ Selamanya ~</span>
+        </div>
+    </section>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.opacity = Math.random() * 0.7 + 0.3;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ENTER SITE - MUSIK JALAN SETELAH KLIK
+        function enterSite() {
+            const music = document.getElementById('bgMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            const welcomeOverlay = document.getElementById('welcomeOverlay');
+            
+            // Sembunyikan welcome overlay
+            welcomeOverlay.classList.add('hidden');
+            
+            // Mainkan musik
+            music.volume = 0.4;
+            music.play().then(() => {
+                // Sukses!
+                musicBtn.classList.add('playing');
+                musicIcon.textContent = '🎵';
+            }).catch(err => {
+                console.log('Error play:', err);
+            });
+        }
+
+        // Toggle music
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            
+            if (music.paused) {
+                music.play();
+                musicBtn.classList.add('playing');
+                musicIcon.textContent = '🎵';
+            } else {
+                music.pause();
+                musicBtn.classList.remove('playing');
+                musicIcon.textContent = '🔇';
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.letter-text, .divider, .closing').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
